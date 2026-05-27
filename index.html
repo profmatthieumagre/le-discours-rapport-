@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Discours Rapporté — CPGE Anglais</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f5f2eb;--bg2:#edeae0;--ink:#1a1814;--ink2:#4a4640;--ink3:#8a8480;
+    --accent:#c8411a;--accent2:#e8631e;--gold:#b8890a;--green:#2a7a4a;
+    --blue:#1a4a8a;--purple:#6a3a8a;--teal:#1a7a6a;--orange:#c87010;
+    --card:#faf8f4;--border:#d8d4ca;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.65}
+
+  nav{background:var(--ink);padding:0 2rem;display:flex;align-items:center;gap:2rem;height:52px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  nav .logo{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--accent2);white-space:nowrap}
+  nav .nav-links{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+  nav .nav-links::-webkit-scrollbar{display:none}
+  nav a.nav-link{color:#c8c4bc;text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:0 .85rem;height:52px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+  nav a.nav-link:hover{color:#fff;border-bottom-color:var(--accent2)}
+  nav a.nav-link.active{color:var(--accent2);border-bottom-color:var(--accent2)}
+
+  .hero{background:var(--ink);color:#f5f2eb;padding:4rem 2rem 3rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,65,26,.04) 40px,rgba(200,65,26,.04) 41px)}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.5rem;position:relative}
+  .hero h1 em{font-style:italic;color:var(--accent2)}
+  .hero p{max-width:650px;margin:0 auto;color:#a8a49c;font-size:.95rem;position:relative}
+  .hero .tag{display:inline-block;background:var(--accent);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .7rem;border-radius:2px;margin-bottom:1rem;position:relative}
+
+  .progress-bar{background:var(--bg2);padding:1rem 2rem;display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);font-size:.8rem;color:var(--ink3)}
+  .progress-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .5s ease;width:0%}
+  .progress-label{font-weight:600;color:var(--accent);min-width:3rem;text-align:right}
+
+  .container{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+
+  .module-tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+  .module-tab{padding:.5rem 1.1rem;border:2px solid var(--border);background:var(--card);border-radius:4px;font-size:.81rem;font-weight:600;cursor:pointer;color:var(--ink2);transition:all .2s}
+  .module-tab:hover{border-color:var(--accent);color:var(--accent)}
+  .module-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .module-panel{display:none}
+  .module-panel.active{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .section-header{margin-bottom:1.5rem}
+  .section-header .eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
+  .section-header h2{font-family:'DM Serif Display',serif;font-size:1.8rem;line-height:1.2}
+  .section-header p{color:var(--ink2);margin-top:.5rem;font-size:.93rem}
+
+  .explain-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:6px;padding:1.4rem 1.6rem;margin-bottom:1.2rem}
+  .explain-card.blue{border-left-color:var(--blue)}
+  .explain-card.green{border-left-color:var(--green)}
+  .explain-card.purple{border-left-color:var(--purple)}
+  .explain-card.orange{border-left-color:var(--orange)}
+  .explain-card.teal{border-left-color:var(--teal)}
+  .explain-card h3{font-family:'DM Serif Display',serif;font-size:1.15rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+  .explain-card h3 .num{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-family:'DM Sans',sans-serif;font-weight:700;flex-shrink:0;color:#fff}
+  .num.red{background:var(--accent)}.num.blue{background:var(--blue)}.num.green{background:var(--green)}.num.purple{background:var(--purple)}.num.teal{background:var(--teal)}.num.orange{background:var(--orange)}
+  .explain-card p{color:var(--ink2);font-size:.92rem;margin-top:.4rem}
+  .explain-card .ex{margin-top:.8rem;font-size:.91rem;color:var(--ink2);line-height:1.9}
+  .explain-card .ex em{color:var(--ink3);font-style:italic}
+  .explain-card .ex strong{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.87rem}
+
+  /* DIRECT → INDIRECT visual */
+  .di-card{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:1.2rem}
+  .di-card .di-top{background:var(--blue);color:#fff;padding:.5rem 1rem;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .di-card .di-direct{background:#eef4ff;padding:.8rem 1rem;font-size:.9rem;font-style:italic;color:#1a2a5a;border-bottom:1px dashed var(--border)}
+  .di-card .di-arrow{background:var(--bg2);padding:.3rem 1rem;font-size:.75rem;color:var(--ink3);display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+  .di-card .di-arrow .changes{display:flex;gap:.4rem;flex-wrap:wrap}
+  .di-card .di-arrow .ch-tag{background:var(--accent);color:#fff;font-size:.66rem;font-weight:600;padding:.1rem .4rem;border-radius:3px;letter-spacing:.04em}
+  .di-card .di-indirect{background:#fff5f0;padding:.8rem 1rem;font-size:.9rem;font-style:italic;color:#5a1810}
+  .di-card .di-note{padding:.4rem 1rem;font-size:.78rem;color:var(--ink3);background:var(--bg2)}
+
+  /* BIG BACKSHIFT TABLE */
+  .backshift-table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.84rem}
+  .backshift-table th{padding:.65rem 1rem;text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .backshift-table th:first-child{background:var(--blue);color:#fff;width:30%}
+  .backshift-table th:last-child{background:var(--accent);color:#fff;width:40%}
+  .backshift-table th:nth-child(2){background:var(--ink3);color:#fff;width:30%}
+  .backshift-table td{padding:.8rem 1rem;border-bottom:1px solid var(--border);vertical-align:middle}
+  .backshift-table tr:last-child td{border-bottom:none}
+  .backshift-table td:first-child{background:#eef4ff;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--blue);font-weight:600}
+  .backshift-table td:nth-child(2){background:var(--bg2);font-size:.82rem;font-style:italic;color:var(--ink3)}
+  .backshift-table td:last-child{background:#fff5f0;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--accent);font-weight:600}
+
+  /* PRONOUN / ADVERB TABLES */
+  .change-table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.84rem;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+  .change-table th{padding:.65rem 1rem;text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .change-table th:first-child{background:var(--purple);color:#fff}
+  .change-table th:last-child{background:var(--teal);color:#fff}
+  .change-table td{padding:.7rem 1rem;border-bottom:1px solid var(--border);vertical-align:middle;font-size:.85rem}
+  .change-table tr:last-child td{border-bottom:none}
+  .change-table td:first-child{font-family:'JetBrains Mono',monospace;color:var(--purple);font-weight:600;background:#f8f0ff}
+  .change-table td:last-child{font-family:'JetBrains Mono',monospace;color:var(--teal);font-weight:600;background:#f0fffc}
+  .change-table tr:hover td{filter:brightness(.97)}
+
+  .tip-box{background:#fffbf0;border:1px solid #e8d080;border-left:4px solid var(--gold);border-radius:6px;padding:1rem 1.3rem;margin:1rem 0 1.5rem;font-size:.88rem;color:#5a4a10;display:flex;gap:.7rem;align-items:flex-start}
+  .warn-box{background:#fff5f0;border:1px solid #f0b090;border-left:4px solid var(--accent);border-radius:6px;padding:1rem 1.3rem;margin:1rem 0 1.5rem;font-size:.88rem;color:#5a2010;display:flex;gap:.7rem}
+  .tip-icon{font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
+
+  h3.synth-title{font-family:'DM Serif Display',serif;font-size:1.2rem;margin:1.5rem 0 .8rem;color:var(--blue)}
+
+  /* MEGA RECAP TABLE */
+  .mega-recap{width:100%;border-collapse:collapse;margin:1rem 0 2rem;font-size:.82rem}
+  .mega-recap .mr-head{background:var(--ink);color:#fff;padding:.7rem 1rem;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .mega-recap .mr-sub{background:var(--bg2);color:var(--ink3);padding:.4rem 1rem;font-size:.7rem;font-style:italic;letter-spacing:.04em}
+  .mega-recap td{padding:.7rem 1rem;border-bottom:1px solid var(--border);vertical-align:middle}
+  .mega-recap tr:last-child td{border-bottom:none}
+  .mega-recap .col-direct{background:#eef4ff;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--blue);font-weight:600}
+  .mega-recap .col-indirect{background:#fff5f0;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent);font-weight:600}
+  .mega-recap .col-ex{background:#faf8f4;font-size:.8rem;font-style:italic;color:var(--ink3)}
+
+  .exercise-block{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:2rem}
+  .exercise-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:.9rem 1.4rem;display:flex;align-items:center;gap:.8rem}
+  .exercise-header .step-badge{background:var(--ink);color:#f5f2eb;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .65rem;border-radius:3px}
+  .exercise-header h4{font-size:.9rem;font-weight:600}
+  .exercise-body{padding:1.4rem}
+
+  .quiz-item{margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--border)}
+  .quiz-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .quiz-item .q-num{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:.3rem}
+  .quiz-item .q-text{font-size:.92rem;color:var(--ink);margin-bottom:.5rem;line-height:1.5}
+  .quiz-item .q-hint{font-size:.78rem;color:var(--ink3);font-style:italic;margin-bottom:.6rem}
+
+  .mcq-options{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.5rem}
+  .mcq-opt{display:flex;align-items:center;gap:.6rem;padding:.5rem .9rem;border:2px solid var(--border);border-radius:4px;cursor:pointer;transition:all .2s;font-size:.88rem;color:var(--ink2);background:var(--bg)}
+  .mcq-opt:hover{border-color:var(--accent);color:var(--ink);background:#fff}
+  .mcq-opt.selected{border-color:var(--accent);background:#fff5f2;color:var(--accent)}
+  .mcq-opt.correct{border-color:var(--green);background:#f0fff4;color:var(--green)}
+  .mcq-opt.incorrect{border-color:#c0392b;background:#fff5f5;color:#c0392b}
+
+  .blank-input{font-family:'JetBrains Mono',monospace;font-size:.88rem;border:2px solid var(--border);background:var(--bg);border-radius:4px;padding:.3rem .6rem;min-width:260px;color:var(--ink);outline:none;transition:border-color .2s}
+  .blank-input:focus{border-color:var(--accent)}
+  .blank-input.correct{border-color:var(--green);background:#f0fff4}
+  .blank-input.incorrect{border-color:#c0392b;background:#fff5f5}
+
+  .theme-input{width:100%;border:2px solid var(--border);border-radius:4px;padding:.6rem .8rem;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--ink);background:var(--bg);resize:vertical;min-height:56px;outline:none;transition:border-color .2s;line-height:1.5}
+  .theme-input:focus{border-color:var(--accent)}
+
+  .feedback{margin-top:.5rem;font-size:.82rem;padding:.4rem .8rem;border-radius:4px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:#f0fff4;color:#2a7a4a;border-left:3px solid var(--green)}
+  .feedback.ko{background:#fff5f5;color:#c0392b;border-left:3px solid #c0392b}
+  .feedback .al{font-weight:600}
+
+  .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.3rem;border-radius:4px;font-size:.84rem;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent2)}
+  .btn-ghost{background:transparent;border:2px solid var(--border);color:var(--ink2)}
+  .btn-ghost:hover{border-color:var(--ink2);color:var(--ink)}
+  .btn-group{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+
+  .score-block{text-align:center;padding:1.5rem;border-top:1px solid var(--border);display:none}
+  .score-block.show{display:block}
+  .score-number{font-family:'DM Serif Display',serif;font-size:3rem;color:var(--accent);line-height:1}
+  .score-label{font-size:.85rem;color:var(--ink3);margin-top:.3rem}
+  .score-msg{font-size:.92rem;font-weight:600;margin-top:.5rem}
+
+  .divider{border:none;border-top:2px solid var(--border);margin:2.5rem 0}
+  .module-nav{display:flex;justify-content:space-between;margin-top:2.5rem;gap:1rem}
+
+  @media(max-width:600px){
+    .container{padding:1.5rem 1rem 3rem}
+    .hero{padding:2.5rem 1.2rem 2rem}
+    .backshift-table{font-size:.76rem}
+    .backshift-table td,.backshift-table th{padding:.55rem .5rem}
+    .mega-recap{font-size:.74rem}
+    .mega-recap td{padding:.5rem .5rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">CPGE Anglais</div>
+  <div class="nav-links">
+    <a href="#" class="nav-link active" onclick="showMod('intro',this)">Principe</a>
+    <a href="#" class="nav-link" onclick="showMod('temps',this)">Temps verbaux</a>
+    <a href="#" class="nav-link" onclick="showMod('pronoms',this)">Pronoms</a>
+    <a href="#" class="nav-link" onclick="showMod('adverbes',this)">Adverbes</a>
+    <a href="#" class="nav-link" onclick="showMod('recap',this)">Récap complet</a>
+    <a href="#" class="nav-link" onclick="showMod('pratique',this)">Pratique</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">Syntaxe & Structure</div>
+  <h1>Le Discours <em>Rapporté</em></h1>
+  <p>Rapporter les paroles de quelqu'un exige trois manipulations simultanées : les temps verbaux reculent d'un cran, les pronoms changent de personne, les adverbes de temps et de lieu se transforment.</p>
+</div>
+
+<div class="progress-bar">
+  <span>Progression globale</span>
+  <div class="progress-track"><div class="progress-fill" id="globalProgress"></div></div>
+  <span class="progress-label" id="progressLabel">0%</span>
+</div>
+
+<div class="container">
+
+  <div class="module-tabs">
+    <button class="module-tab active" onclick="showMod('intro',this)">① Principe</button>
+    <button class="module-tab" onclick="showMod('temps',this)">② Temps verbaux</button>
+    <button class="module-tab" onclick="showMod('pronoms',this)">③ Pronoms</button>
+    <button class="module-tab" onclick="showMod('adverbes',this)">④ Adverbes</button>
+    <button class="module-tab" onclick="showMod('recap',this)">⑤ Récap complet</button>
+    <button class="module-tab" onclick="showMod('pratique',this)">⑥ Pratique</button>
+  </div>
+
+  <!-- ═══ MODULE 1 — PRINCIPE ══════════════════════════════════ -->
+  <div id="mod-intro" class="module-panel active">
+    <div class="section-header">
+      <div class="eyebrow">Module 1 — Le point de départ</div>
+      <h2>Le principe du discours rapporté</h2>
+      <p>On ne reproduit pas les paroles mot à mot. On <em>rapporte</em> ce qui a été dit — avec un décalage temporel, un changement de personne, et une adaptation des repères de lieu et de temps.</p>
+    </div>
+
+    <div class="explain-card">
+      <h3><span class="num red">!</span> Pourquoi on se trompe</h3>
+      <p>On traduit mot à mot depuis le discours direct. Erreur : les paroles prononcées à un moment T sont rapportées plus tard — tout ce qui était ancré dans ce moment T doit être décalé.</p>
+      <div class="ex">
+        ❌ <em>She said "I am tired."</em> → She said that she <strong>am</strong> tired.<br>
+        ✅ <em>She said "I am tired."</em> → She said that she <strong>was</strong> tired.
+      </div>
+    </div>
+
+    <div class="explain-card blue">
+      <h3><span class="num blue">1</span> Les trois manipulations obligatoires</h3>
+      <p>Quand on passe du discours direct au discours rapporté, il faut toujours effectuer <strong>trois types de changements</strong> en même temps :</p>
+      <div class="ex">
+        <strong>① Les temps verbaux</strong> → reculent d'un cran vers le passé<br>
+        <strong>② Les pronoms</strong> → changent selon qui parle et qui rapporte<br>
+        <strong>③ Les adverbes de temps et de lieu</strong> → changent selon la distance temporelle
+      </div>
+    </div>
+
+    <div class="explain-card green">
+      <h3><span class="num green">2</span> Le verbe introducteur</h3>
+      <p>Le verbe qui introduit le discours rapporté conditionne tout. Il est généralement au prétérit, ce qui déclenche le recul des temps.</p>
+      <div class="ex">
+        <strong>SAY (that)…</strong> → rapporter des paroles<br>
+        <em>She said that she was tired.</em><br><br>
+        <strong>TELL + COI (that)…</strong> → rapporter à quelqu'un en particulier<br>
+        <em>She told me that she was tired.</em><br><br>
+        <strong>ASK + if / whether…</strong> → rapporter une question fermée<br>
+        <em>He asked if I was ready.</em><br><br>
+        <strong>ASK + mot interrogatif…</strong> → rapporter une question ouverte<br>
+        <em>She asked where I had been.</em>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>SAY vs TELL :</strong><br>
+      <em>She <strong>said</strong> (that) she was tired.</em> → SAY sans COI, ou SAY that<br>
+      <em>She <strong>told me</strong> (that) she was tired.</em> → TELL exige un COI (me, him, us…)<br><br>
+      <strong>That est optionnel</strong> dans le discours rapporté — on peut l'omettre à l'oral.</div>
+    </div>
+
+    <div class="di-card">
+      <div class="di-top">Exemple complet — les 3 manipulations en action</div>
+      <div class="di-direct">Direct : "I am going to the cinema <u>tonight</u> with <u>my</u> friends," <u>she</u> said.</div>
+      <div class="di-arrow">Manipulations : <div class="changes"><span class="ch-tag">am → was going</span><span class="ch-tag">I → she</span><span class="ch-tag">my → her</span><span class="ch-tag">tonight → that night</span></div></div>
+      <div class="di-indirect">Indirect : She said (that) she was going to the cinema that night with her friends.</div>
+      <div class="di-note">3 changements simultanés : temps + pronoms + adverbe de temps</div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 1</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Le principe — identifier les manipulations</h4></div>
+      <div class="exercise-body">
+        <div id="ex-intro-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('intro')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('intro')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-intro-formation"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <span></span>
+      <button class="btn btn-primary" onclick="showMod('temps',document.querySelectorAll('.module-tab')[1])">Suivant : Temps verbaux →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 2 — TEMPS VERBAUX ═════════════════════════════ -->
+  <div id="mod-temps" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 2 — La manipulation principale</div>
+      <h2>Les temps verbaux — décaler d'un cran</h2>
+      <p>C'est le changement le plus important. <strong>Tout recule d'un cran vers le passé.</strong> Le présent devient prétérit, le prétérit devient pluperfect, et ainsi de suite.</p>
+    </div>
+
+    <div class="explain-card">
+      <h3><span class="num red">!</span> La règle : UN CRAN vers le passé</h3>
+      <p>Imagine une ligne du temps. Tout ce qui était au niveau N dans le discours direct descend au niveau N-1 dans le discours rapporté. Aucune exception — sauf la vérité générale (voir plus bas).</p>
+      <div class="ex">
+        Présent → Prétérit<br>
+        Prétérit → Pluperfect<br>
+        Present perfect → Pluperfect<br>
+        WILL → WOULD | CAN → COULD | MAY → MIGHT | MUST → HAD TO / MUST
+      </div>
+    </div>
+
+    <h3 class="synth-title">⬇️ Le tableau du décalage — UN CRAN vers le passé</h3>
+    <table class="backshift-table">
+      <tr><th>Discours direct (ce qui a été dit)</th><th>Exemple direct</th><th>Discours rapporté (ce qu'on rapporte)</th></tr>
+      <tr>
+        <td>Présent simple</td>
+        <td><em>"I work here."</em></td>
+        <td>Prétérit</td>
+      </tr>
+      <tr>
+        <td>Présent BE+ING</td>
+        <td><em>"I am working."</em></td>
+        <td>Prétérit BE+ING</td>
+      </tr>
+      <tr>
+        <td>Prétérit</td>
+        <td><em>"I worked yesterday."</em></td>
+        <td>Pluperfect (had + pp)</td>
+      </tr>
+      <tr>
+        <td>Present perfect</td>
+        <td><em>"I have finished."</em></td>
+        <td>Pluperfect (had + pp)</td>
+      </tr>
+      <tr>
+        <td>Pluperfect</td>
+        <td><em>"I had seen it."</em></td>
+        <td>Pluperfect (inchangé)</td>
+      </tr>
+      <tr>
+        <td>WILL</td>
+        <td><em>"I will come."</em></td>
+        <td>WOULD</td>
+      </tr>
+      <tr>
+        <td>WOULD</td>
+        <td><em>"I would help."</em></td>
+        <td>WOULD (inchangé)</td>
+      </tr>
+      <tr>
+        <td>CAN</td>
+        <td><em>"I can swim."</em></td>
+        <td>COULD</td>
+      </tr>
+      <tr>
+        <td>COULD</td>
+        <td><em>"I could drive."</em></td>
+        <td>COULD (inchangé)</td>
+      </tr>
+      <tr>
+        <td>MAY</td>
+        <td><em>"She may be there."</em></td>
+        <td>MIGHT</td>
+      </tr>
+      <tr>
+        <td>MIGHT</td>
+        <td><em>"He might leave."</em></td>
+        <td>MIGHT (inchangé)</td>
+      </tr>
+      <tr>
+        <td>MUST (obligation)</td>
+        <td><em>"You must go."</em></td>
+        <td>HAD TO</td>
+      </tr>
+      <tr>
+        <td>SHOULD</td>
+        <td><em>"You should rest."</em></td>
+        <td>SHOULD (inchangé)</td>
+      </tr>
+    </table>
+
+    <div class="explain-card blue">
+      <h3><span class="num blue">1</span> Exemples pas à pas</h3>
+      <div class="ex">
+        <strong>"I am tired."</strong> → présent simple → prétérit<br>
+        She said (that) she <strong>was</strong> tired.<br><br>
+        <strong>"I have finished my homework."</strong> → present perfect → pluperfect<br>
+        He said (that) he <strong>had finished</strong> his homework.<br><br>
+        <strong>"I will call you tomorrow."</strong> → WILL → WOULD<br>
+        She said (that) she <strong>would call</strong> me the following day.<br><br>
+        <strong>"We can't come to the party."</strong> → CAN → COULD<br>
+        They said (that) they <strong>couldn't come</strong> to the party.<br><br>
+        <strong>"She was reading when I arrived."</strong> → prétérit → pluperfect<br>
+        He said (that) she <strong>had been reading</strong> when he arrived.
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <span class="tip-icon">⚠️</span>
+      <div><strong>Exception — la vérité générale :</strong> Si ce qui est rapporté est une vérité générale, universelle ou toujours vraie, le temps ne change pas.<br>
+      <em>"The Earth revolves around the Sun."</em><br>
+      → She said that the Earth <strong>revolves</strong> around the Sun. (pas "revolved")</div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Quand le verbe introducteur est au présent</strong> (say, tell), il n'y a pas de décalage — les temps ne changent pas :<br>
+      <em>She <strong>says</strong> (that) she <strong>is</strong> tired.</em> → présent introducteur = pas de backshift<br><br>
+      Le décalage n'a lieu que quand le verbe introducteur est au <strong>prétérit</strong> (said, told, asked…).</div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 2</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Identifier le décalage — quel temps dans le discours rapporté ?</h4></div>
+      <div class="exercise-body">
+        <div id="ex-temps-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('temps')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('temps')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-temps-formation"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Application</span><h4>Décaler d'un cran — compléter le discours rapporté</h4></div>
+      <div class="exercise-body">
+        <div id="ex-temps-appli"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkAppli('temps')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetAppli('temps')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-temps-appli"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('intro',document.querySelectorAll('.module-tab')[0])">← Principe</button>
+      <button class="btn btn-primary" onclick="showMod('pronoms',document.querySelectorAll('.module-tab')[2])">Suivant : Pronoms →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 3 — PRONOMS ═══════════════════════════════════ -->
+  <div id="mod-pronoms" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 3 — Deuxième manipulation</div>
+      <h2>Les pronoms — qui parle, qui rapporte ?</h2>
+      <p>Les pronoms changent selon la relation entre celui qui a parlé et celui qui rapporte. Il faut d'abord identifier qui est "I", qui est "you", qui est "we" dans la situation d'origine.</p>
+    </div>
+
+    <div class="explain-card purple">
+      <h3><span class="num purple">!</span> La logique du changement</h3>
+      <p>Le pronom change parce que le point de vue change. Ce que la personne désignait par "I" dans le discours direct est maintenant désigné par "he", "she", "they" dans le discours rapporté — sauf si c'est moi qui rapporte mes propres paroles.</p>
+      <div class="ex">
+        "I am tired." (elle parle) → She said she <strong>was</strong> tired. (I → she)<br>
+        "We are leaving." (ils parlent) → They said they <strong>were leaving</strong>. (We → they)<br>
+        "You should come." (il me parle) → He told me I <strong>should come</strong>. (you → I)
+      </div>
+    </div>
+
+    <h3 class="synth-title">📋 Tableau des changements de pronoms</h3>
+    <table class="change-table">
+      <tr><th>Discours direct</th><th>Discours rapporté (contexte habituel)</th></tr>
+      <tr><td>I</td><td>he / she / they (selon qui parlait)</td></tr>
+      <tr><td>me</td><td>him / her / them</td></tr>
+      <tr><td>my</td><td>his / her / their</td></tr>
+      <tr><td>mine</td><td>his / hers / theirs</td></tr>
+      <tr><td>we</td><td>they</td></tr>
+      <tr><td>us</td><td>them</td></tr>
+      <tr><td>our</td><td>their</td></tr>
+      <tr><td>you (celui à qui on parlait)</td><td>I / he / she / they (selon le contexte)</td></tr>
+      <tr><td>your</td><td>my / his / her / their</td></tr>
+      <tr><td>you (= celui qui rapporte)</td><td>I / me / my</td></tr>
+    </table>
+
+    <div class="explain-card blue">
+      <h3><span class="num blue">1</span> Exemples de changements de pronoms</h3>
+      <div class="ex">
+        "I forgot <strong>my</strong> keys." (Peter speaking)<br>
+        → Peter said (that) <strong>he</strong> had forgotten <strong>his</strong> keys.<br><br>
+        "Can <strong>we</strong> borrow <strong>your</strong> car?" (Tom and Ann to me)<br>
+        → Tom and Ann asked if <strong>they</strong> could borrow <strong>my</strong> car.<br><br>
+        "I'll help <strong>you</strong> with that." (she to me)<br>
+        → She said (that) she would help <strong>me</strong> with that.
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Méthode :</strong> avant de rapporter, répondre à ces questions :<br>
+      Qui dit "I" dans la phrase originale ? → Ce pronom devient HE / SHE / THEY dans le rapporté.<br>
+      À qui s'adresse "you" ? → Si c'est moi qui rapporte, YOU → I / ME / MY.</div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 3</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Pronoms — identifier le bon changement</h4></div>
+      <div class="exercise-body">
+        <div id="ex-pronoms-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('pronoms')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('pronoms')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-pronoms-formation"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('temps',document.querySelectorAll('.module-tab')[1])">← Temps verbaux</button>
+      <button class="btn btn-primary" onclick="showMod('adverbes',document.querySelectorAll('.module-tab')[3])">Suivant : Adverbes →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 4 — ADVERBES ══════════════════════════════════ -->
+  <div id="mod-adverbes" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 4 — Troisième manipulation</div>
+      <h2>Les adverbes de temps et de lieu</h2>
+      <p>Le moment où l'on rapporte les paroles est différent du moment où elles ont été dites. Tous les repères temporels et spatiaux doivent être ajustés à cette nouvelle perspective.</p>
+    </div>
+
+    <div class="explain-card orange">
+      <h3><span class="num orange">!</span> La logique du changement</h3>
+      <p>"Now", "today", "here" désignaient le présent et le lieu au moment où la phrase a été prononcée. En rapportant plus tard, ces repères ont changé.</p>
+      <div class="ex">
+        "I'll see you <strong>tomorrow</strong>." (said on Monday)<br>
+        → She said she would see me <strong>the following day / the next day</strong>. (not "tomorrow")
+      </div>
+    </div>
+
+    <h3 class="synth-title">📋 Tableau des changements d'adverbes</h3>
+    <table class="change-table">
+      <tr><th>Discours direct</th><th>Discours rapporté</th></tr>
+      <tr><td>now</td><td>then / at that moment</td></tr>
+      <tr><td>today</td><td>that day</td></tr>
+      <tr><td>tonight</td><td>that night</td></tr>
+      <tr><td>yesterday</td><td>the day before / the previous day</td></tr>
+      <tr><td>tomorrow</td><td>the following day / the next day</td></tr>
+      <tr><td>this week / month / year</td><td>that week / month / year</td></tr>
+      <tr><td>last week / year</td><td>the previous week / year / the week before</td></tr>
+      <tr><td>next week / year</td><td>the following week / year</td></tr>
+      <tr><td>ago</td><td>before / earlier</td></tr>
+      <tr><td>here</td><td>there</td></tr>
+      <tr><td>this</td><td>that</td></tr>
+      <tr><td>these</td><td>those</td></tr>
+    </table>
+
+    <div class="explain-card blue">
+      <h3><span class="num blue">1</span> Exemples de changements d'adverbes</h3>
+      <div class="ex">
+        "I'll call you <strong>tomorrow</strong>." → She said she would call me <strong>the following day</strong>.<br>
+        "I saw him <strong>yesterday</strong>." → He said he had seen him <strong>the day before</strong>.<br>
+        "We're meeting <strong>here</strong> <strong>tonight</strong>." → They said they were meeting <strong>there that night</strong>.<br>
+        "I finished it <strong>two days ago</strong>." → She said she had finished it <strong>two days before / earlier</strong>.
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Exception importante :</strong> Si le discours est rapporté très peu de temps après — le même jour, par exemple — les adverbes peuvent rester inchangés :<br>
+      <em>"I'll come this afternoon."</em> → She said she would come <strong>this afternoon</strong>. (si c'est encore aujourd'hui)<br><br>
+      Le contexte décide. Si on rapporte le lendemain ou plus tard, on change.</div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 4</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Adverbes — trouver le bon équivalent rapporté</h4></div>
+      <div class="exercise-body">
+        <div id="ex-adverbes-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('adverbes')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('adverbes')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-adverbes-formation"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('pronoms',document.querySelectorAll('.module-tab')[2])">← Pronoms</button>
+      <button class="btn btn-primary" onclick="showMod('recap',document.querySelectorAll('.module-tab')[4])">Suivant : Récap complet →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 5 — RÉCAP COMPLET ═════════════════════════════ -->
+  <div id="mod-recap" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 5 — Vue d'ensemble</div>
+      <h2>Récapitulatif complet — les 3 manipulations</h2>
+      <p>Tout ce qu'il faut savoir sur une seule page. Avant de transformer une phrase, consulte ce tableau.</p>
+    </div>
+
+    <h3 class="synth-title">🔵 TEMPS VERBAUX — un cran vers le passé</h3>
+    <table class="mega-recap">
+      <tr>
+        <th class="mr-head" style="width:30%">Discours direct</th>
+        <th class="mr-head" style="width:30%">Discours rapporté</th>
+        <th class="mr-head" style="width:40%">Exemple complet</th>
+      </tr>
+      <tr><td class="col-direct">Présent simple</td><td class="col-indirect">Prétérit</td><td class="col-ex">"I work here." → He said he <em>worked</em> there.</td></tr>
+      <tr><td class="col-direct">Présent BE+ING</td><td class="col-indirect">Prétérit BE+ING</td><td class="col-ex">"I am leaving." → She said she <em>was leaving</em>.</td></tr>
+      <tr><td class="col-direct">Prétérit</td><td class="col-indirect">Pluperfect</td><td class="col-ex">"I saw him." → She said she <em>had seen</em> him.</td></tr>
+      <tr><td class="col-direct">Present perfect</td><td class="col-indirect">Pluperfect</td><td class="col-ex">"I have finished." → He said he <em>had finished</em>.</td></tr>
+      <tr><td class="col-direct">WILL</td><td class="col-indirect">WOULD</td><td class="col-ex">"I will call." → She said she <em>would call</em>.</td></tr>
+      <tr><td class="col-direct">CAN</td><td class="col-indirect">COULD</td><td class="col-ex">"I can help." → He said he <em>could help</em>.</td></tr>
+      <tr><td class="col-direct">MAY</td><td class="col-indirect">MIGHT</td><td class="col-ex">"She may come." → He said she <em>might come</em>.</td></tr>
+      <tr><td class="col-direct">MUST (obligation)</td><td class="col-indirect">HAD TO</td><td class="col-ex">"You must leave." → She said I <em>had to leave</em>.</td></tr>
+      <tr><td class="col-direct">SHOULD / COULD / WOULD / MIGHT</td><td class="col-indirect">Inchangés</td><td class="col-ex">"You should rest." → She said I <em>should rest</em>.</td></tr>
+    </table>
+
+    <h3 class="synth-title">🟣 PRONOMS — qui parle, qui rapporte ?</h3>
+    <table class="mega-recap">
+      <tr>
+        <th class="mr-head" style="width:30%">Discours direct</th>
+        <th class="mr-head" style="width:30%">Discours rapporté</th>
+        <th class="mr-head" style="width:40%">Exemple</th>
+      </tr>
+      <tr><td class="col-direct">I / me / my</td><td class="col-indirect">he/she/they + cas</td><td class="col-ex">"I forgot my keys." → She said she'd forgotten her keys.</td></tr>
+      <tr><td class="col-direct">we / us / our</td><td class="col-indirect">they / them / their</td><td class="col-ex">"We are leaving." → They said they were leaving.</td></tr>
+      <tr><td class="col-direct">you / your (à moi)</td><td class="col-indirect">I / me / my</td><td class="col-ex">"You should come." → He said I should come.</td></tr>
+      <tr><td class="col-direct">you / your (à lui/elle)</td><td class="col-indirect">he/she/they + cas</td><td class="col-ex">"Can you help?" → She asked if he could help.</td></tr>
+    </table>
+
+    <h3 class="synth-title">🟠 ADVERBES — ajuster les repères</h3>
+    <table class="mega-recap">
+      <tr>
+        <th class="mr-head" style="width:30%">Discours direct</th>
+        <th class="mr-head" style="width:30%">Discours rapporté</th>
+        <th class="mr-head" style="width:40%">Exemple</th>
+      </tr>
+      <tr><td class="col-direct">now</td><td class="col-indirect">then / at that moment</td><td class="col-ex">"I'm busy now." → He said he was busy then.</td></tr>
+      <tr><td class="col-direct">today</td><td class="col-indirect">that day</td><td class="col-ex">"I'll call today." → She said she'd call that day.</td></tr>
+      <tr><td class="col-direct">tonight</td><td class="col-indirect">that night</td><td class="col-ex">"We're meeting tonight." → They said they were meeting that night.</td></tr>
+      <tr><td class="col-direct">yesterday</td><td class="col-indirect">the day before / the previous day</td><td class="col-ex">"I saw him yesterday." → She said she had seen him the day before.</td></tr>
+      <tr><td class="col-direct">tomorrow</td><td class="col-indirect">the following day / the next day</td><td class="col-ex">"I'll come tomorrow." → He said he'd come the following day.</td></tr>
+      <tr><td class="col-direct">here</td><td class="col-indirect">there</td><td class="col-ex">"Come here." → She told him to come there.</td></tr>
+      <tr><td class="col-direct">this / these</td><td class="col-indirect">that / those</td><td class="col-ex">"This is important." → She said that was important.</td></tr>
+      <tr><td class="col-direct">last week / year</td><td class="col-indirect">the previous week / year</td><td class="col-ex">"I finished last year." → He said he had finished the previous year.</td></tr>
+      <tr><td class="col-direct">next week / year</td><td class="col-indirect">the following week / year</td><td class="col-ex">"I'll go next week." → She said she'd go the following week.</td></tr>
+      <tr><td class="col-direct">ago</td><td class="col-indirect">before / earlier</td><td class="col-ex">"I saw it two days ago." → He said he'd seen it two days before.</td></tr>
+    </table>
+
+    <div class="di-card">
+      <div class="di-top">Exemple complet — toutes les manipulations</div>
+      <div class="di-direct">Direct : "I can't come to the party tonight because I have been working all day," he told me.</div>
+      <div class="di-arrow">Manipulations : <div class="changes"><span class="ch-tag">can't → couldn't</span><span class="ch-tag">have been → had been</span><span class="ch-tag">I → he</span><span class="ch-tag">tonight → that night</span></div></div>
+      <div class="di-indirect">Indirect : He told me (that) he couldn't come to the party that night because he had been working all day.</div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('adverbes',document.querySelectorAll('.module-tab')[3])">← Adverbes</button>
+      <button class="btn btn-primary" onclick="showMod('pratique',document.querySelectorAll('.module-tab')[5])">Suivant : Pratique →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 6 — PRATIQUE ══════════════════════════════════ -->
+  <div id="mod-pratique" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 6 — Let's practise!</div>
+      <h2>Les 3 manipulations ensemble</h2>
+      <p>Toutes les transformations simultanées. Avant chaque exercice, identifie les 3 changements à effectuer.</p>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Application</span><h4>Transformer au discours rapporté — toutes manipulations</h4></div>
+      <div class="exercise-body">
+        <div id="ex-prat-appli"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkAppli('prat')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetAppli('prat')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-prat-appli"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Thème grammatical</span><h4>Traduire et rapporter — sans aide</h4></div>
+      <div class="exercise-body">
+        <div id="ex-prat-theme"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="revealTheme('prat')">Voir les corrections</button>
+          <button class="btn btn-ghost" onclick="resetTheme('prat')">Recommencer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('recap',document.querySelectorAll('.module-tab')[4])">← Récap complet</button>
+      <span></span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const DATA = {
+  intro: {
+    formation: [
+      {q:"Combien de manipulations simultanées sont nécessaires ?",opts:["1 seule : les temps verbaux","2 : les temps et les pronoms","3 : temps, pronoms, adverbes","4 : temps, pronoms, adverbes, mode"],ans:2},
+      {q:"Quelle est la différence entre SAY et TELL ?",opts:["SAY est plus formel","TELL exige un COI (me, him, us…) ; SAY non","SAY exige un COI ; TELL non","Aucune différence"],ans:1},
+      {q:"'That' est-il obligatoire dans le discours rapporté ?",opts:["Oui, toujours","Non, il est optionnel","Oui, sauf avec TELL","Non, jamais avec SAY"],ans:1},
+      {q:"Quelle phrase est CORRECTE ?",opts:["She said me that she was tired.","She told that she was tired.","She said that she was tired.","She told she was tired."],ans:2},
+      {q:"Pour rapporter une question fermée (oui/non), on utilise :",opts:["SAY + if/whether","ASK + if/whether","TELL + if/whether","INFORM + if/whether"],ans:1},
+      {q:"Le verbe introducteur est au prétérit. Les temps dans la phrase rapportée :",opts:["Ne changent pas","Décalent d'un cran vers le passé","Décalent vers le futur","Vont au présent"],ans:1},
+    ]
+  },
+  temps: {
+    formation: [
+      {q:"« I work here. » → Discours rapporté, quel temps ?",opts:["He said he works here.","He said he worked here.","He said he had worked here.","He said he would work here."],ans:1},
+      {q:"« I have finished. » → Discours rapporté ?",opts:["She said she has finished.","She said she finished.","She said she had finished.","She said she would finish."],ans:2},
+      {q:"« I will call you. » → Discours rapporté ?",opts:["She said she will call me.","She said she would call me.","She said she called me.","She said she had called me."],ans:1},
+      {q:"« I can swim. » → Discours rapporté ?",opts:["He said he can swim.","He said he could swim.","He said he was able to swim.","He said he had swum."],ans:1},
+      {q:"« You must leave. » → Discours rapporté ?",opts:["She said I must leave.","She said I had to leave.","She said I would leave.","She said I should leave."],ans:1},
+      {q:"« I was reading. » → Discours rapporté ?",opts:["He said he was reading.","He said he read.","He said he had been reading.","He said he would be reading."],ans:2},
+      {q:"Exception — vérité générale. Laquelle est correcte ?",opts:["She said the Earth revolved around the Sun.","She said the Earth revolves around the Sun.","Both are correct.","She said the Earth was revolving around the Sun."],ans:2},
+      {q:"SHOULD au discours rapporté devient :",opts:["HAD TO","WOULD","MIGHT","SHOULD (inchangé)"],ans:3},
+    ],
+    appli: [
+      {fr:'"I am tired," she said.',hint:"Présent simple → prétérit | I → she",ans:"She said (that) she was tired.",accept:["was tired"]},
+      {fr:'"I have finished my homework," he told me.',hint:"Present perfect → pluperfect | I → he",ans:"He told me (that) he had finished his homework.",accept:["had finished"]},
+      {fr:'"I will call you tomorrow," she said.',hint:"WILL → WOULD | tomorrow → the following day",ans:"She said (that) she would call me the following day.",accept:["would call"]},
+      {fr:'"We can\'t come to the party," they said.',hint:"CAN → COULD | we → they",ans:"They said (that) they couldn't come to the party.",accept:["couldn't come","could not come"]},
+      {fr:'"She was reading when I arrived," he said.',hint:"Prétérit → pluperfect | prétérit interrompant reste prétérit",ans:"He said (that) she had been reading when he arrived.",accept:["had been reading"]},
+      {fr:'"You must leave now," she told me.',hint:"MUST obligation → HAD TO | now → then",ans:"She told me (that) I had to leave then.",accept:["had to leave"]},
+      {fr:'"I may be late," he said.',hint:"MAY → MIGHT | I → he",ans:"He said (that) he might be late.",accept:["might be"]},
+      {fr:'"The Earth revolves around the Sun," the teacher said.',hint:"Vérité générale → temps inchangé ?",ans:"The teacher said (that) the Earth revolves around the Sun.",accept:["revolves"]},
+    ]
+  },
+  pronoms: {
+    formation: [
+      {q:"'I forgot my keys.' (Peter speaking) → Discours rapporté ?",opts:["Peter said he forgot his keys.","Peter said I forgot my keys.","Peter said he had forgotten his keys.","Peter said I had forgotten my keys."],ans:2},
+      {q:"'We are leaving tonight.' (Tom and Ann) → Discours rapporté ?",opts:["They said we were leaving that night.","Tom and Ann said they were leaving that night.","Tom and Ann said we were leaving tonight.","They said they are leaving that night."],ans:1},
+      {q:"'You should come.' (he to me) → Discours rapporté ?",opts:["He said you should come.","He said he should come.","He said I should come.","He told me you should come."],ans:2},
+      {q:"'Can you help me?' (she to him) → Discours rapporté ?",opts:["She asked if he could help her.","She asked if I could help her.","She asked if she could help him.","She asked if you could help me."],ans:0},
+      {q:"'I'll help you.' (she to me) → Discours rapporté ?",opts:["She said she would help you.","She said she would help me.","She said I would help her.","She said she would help him."],ans:1},
+      {q:"'Our project is finished.' (they speaking) → 'our' devient :",opts:["our (inchangé)","their","his / her","my"],ans:1},
+    ]
+  },
+  adverbes: {
+    formation: [
+      {q:"'I'll see you tomorrow.' → tomorrow devient :",opts:["tomorrow (inchangé)","yesterday","the following day / the next day","the day before"],ans:2},
+      {q:"'I saw him yesterday.' → yesterday devient :",opts:["yesterday (inchangé)","the following day","today","the day before / the previous day"],ans:3},
+      {q:"'We're meeting here tonight.' → here devient :",opts:["here (inchangé)","now","there","then"],ans:2},
+      {q:"'I finished it two days ago.' → ago devient :",opts:["ago (inchangé)","later","before / earlier","since"],ans:2},
+      {q:"'I'm busy now.' → now devient :",opts:["now (inchangé)","here","before","then / at that moment"],ans:3},
+      {q:"'This is very important.' → this devient :",opts:["this (inchangé)","these","that","those"],ans:2},
+      {q:"'I was there last week.' → last week devient :",opts:["last week (inchangé)","the following week","the previous week","this week"],ans:2},
+      {q:"'I'll call you next year.' → next year devient :",opts:["next year (inchangé)","the previous year","the following year","this year"],ans:2},
+    ]
+  },
+  prat: {
+    appli: [
+      {fr:'"I am going to the cinema tonight with my friends," she said.',hint:"Temps + pronoms + tonight",ans:"She said (that) she was going to the cinema that night with her friends.",accept:["was going","that night","her friends"]},
+      {fr:'"I can\'t find my keys anywhere," he told me.',hint:"CAN → COULD | I → he | my → his",ans:"He told me (that) he couldn't find his keys anywhere.",accept:["couldn't find","his keys"]},
+      {fr:'"We will finish the project tomorrow," they told the manager.',hint:"WILL → WOULD | we → they | tomorrow → the following day",ans:"They told the manager (that) they would finish the project the following day.",accept:["would finish","following day"]},
+      {fr:'"I have been working here since last year," she said.',hint:"Present perfect BE+ING → pluperfect BE+ING | last year → the previous year",ans:"She said (that) she had been working there since the previous year.",accept:["had been working","previous year"]},
+      {fr:'"You must submit your report today," the boss told us.',hint:"MUST → HAD TO | you → we | today → that day",ans:"The boss told us (that) we had to submit our report that day.",accept:["had to submit","that day","our report"]},
+      {fr:'"I saw Peter yesterday and he looked tired," she said.',hint:"Prétérit → pluperfect | yesterday → the day before",ans:"She said (that) she had seen Peter the day before and he had looked tired.",accept:["had seen","day before"]},
+      {fr:'"This project may be cancelled next week," the director announced.',hint:"MAY → MIGHT | this → that | next week → the following week",ans:"The director announced (that) that project might be cancelled the following week.",accept:["might be","following week"]},
+      {fr:'"I\'ll be there at 8, can you wait for me?" she asked.',hint:"WILL → WOULD | CAN → COULD | I → she | there = lieu inchangé",ans:"She asked if I could wait for her as she would be there at 8.",accept:["would be","could wait"]},
+    ],
+    theme: [
+      {fr:"Il m'a dit qu'il était épuisé et qu'il avait besoin de vacances.",ans:'He told me (that) he was exhausted and that he needed a holiday.'},
+      {fr:"Elle a demandé si je pouvais l'aider à finir son rapport ce jour-là.",ans:'She asked if I could help her finish her report that day.'},
+      {fr:"Ils ont annoncé qu'ils ne pourraient pas venir à la réunion le lendemain.",ans:'They announced (that) they would not be able to come to the meeting the following day.'},
+      {fr:"Le professeur a dit que la Terre tournait autour du Soleil.",ans:'The teacher said (that) the Earth revolves around the Sun.'},
+      {fr:"Elle m'a demandé où j'avais passé mes vacances la semaine précédente.",ans:'She asked me where I had spent my holidays the previous week.'},
+      {fr:"Il a expliqué qu'il avait travaillé toute la nuit et qu'il devait se reposer.",ans:'He explained (that) he had been working all night and that he had to rest.'},
+      {fr:"Le directeur a annoncé que ce projet serait annulé la semaine suivante.",ans:'The director announced (that) that project would be cancelled the following week.'},
+    ]
+  }
+};
+
+function showMod(mod,triggerEl){
+  document.querySelectorAll('.module-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.module-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('mod-'+mod).classList.add('active');
+  if(triggerEl){
+    if(triggerEl.classList.contains('module-tab')) triggerEl.classList.add('active');
+    else{const idx=['intro','temps','pronoms','adverbes','recap','pratique'].indexOf(mod);document.querySelectorAll('.module-tab')[idx].classList.add('active');triggerEl.classList.add('active')}
+  }
+  return false;
+}
+
+function renderFormation(mod){
+  const c=document.getElementById('ex-'+mod+'-formation');
+  if(!c||c.dataset.rendered) return;
+  c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].formation.map((item,i)=>`
+    <div class="quiz-item">
+      <div class="q-num">Question ${i+1}</div>
+      <div class="q-text">${item.q}</div>
+      <div class="mcq-options">${item.opts.map((o,j)=>`<label class="mcq-opt" data-q="${i}" data-opt="${j}" onclick="selectMcq(this)"><span>${o}</span></label>`).join('')}</div>
+      <div class="feedback" id="fb-${mod}-formation-${i}"></div>
+    </div>`).join('');
+}
+
+function renderAppli(mod){
+  const c=document.getElementById('ex-'+mod+'-appli');
+  if(!c||c.dataset.rendered) return;
+  c.dataset.rendered='1';
+  const key=mod==='prat'?'prat':'temps';
+  c.innerHTML=DATA[key].appli.map((item,i)=>`
+    <div class="quiz-item">
+      <div class="q-num">Phrase ${i+1}</div>
+      <div class="q-text" style="font-weight:600">${item.fr}</div>
+      <div class="q-hint">💭 ${item.hint}</div>
+      <input class="blank-input" id="appli-${mod}-${i}" placeholder="Discours rapporté…" autocomplete="off" spellcheck="false" style="min-width:320px">
+      <div class="feedback" id="fb-${mod}-appli-${i}"></div>
+    </div>`).join('');
+}
+
+function renderTheme(mod){
+  const c=document.getElementById('ex-'+mod+'-theme');
+  if(!c||c.dataset.rendered) return;
+  c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].theme.map((item,i)=>`
+    <div class="quiz-item">
+      <div class="q-num">Phrase ${i+1}</div>
+      <div class="q-text" style="font-style:italic;color:var(--ink2)">${item.fr}</div>
+      <textarea class="theme-input" id="theme-${mod}-${i}" placeholder="Ta traduction…" rows="2"></textarea>
+      <div class="feedback" id="fb-${mod}-theme-${i}"></div>
+    </div>`).join('');
+}
+
+function selectMcq(el){
+  const q=el.dataset.q;
+  document.querySelectorAll(`[data-q="${q}"]`).forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function checkFormation(mod){
+  const items=DATA[mod].formation;let correct=0;
+  items.forEach((item,i)=>{
+    const opts=document.querySelectorAll(`[data-q="${i}"]`);
+    const fb=document.getElementById('fb-'+mod+'-formation-'+i);
+    let chosen=null;
+    opts.forEach(o=>{if(o.classList.contains('selected')) chosen=parseInt(o.dataset.opt)});
+    opts.forEach(o=>o.classList.remove('correct','incorrect'));
+    if(chosen===null){fb.className='feedback show ko';fb.innerHTML='Sélectionne une réponse.';return}
+    if(chosen===item.ans){opts[chosen].classList.add('correct');fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{opts[chosen].classList.add('incorrect');opts[item.ans].classList.add('correct');fb.className='feedback show ko';fb.innerHTML=`✗ Réponse correcte : <span class="al">${item.opts[item.ans]}</span>`}
+  });
+  showScore('score-'+mod+'-formation',correct,items.length);updateProgress();
+}
+
+function checkAppli(mod){
+  const key=mod==='prat'?'prat':'temps';
+  const items=DATA[key].appli;let correct=0;
+  items.forEach((item,i)=>{
+    const input=document.getElementById('appli-'+mod+'-'+i);
+    const fb=document.getElementById('fb-'+mod+'-appli-'+i);
+    const val=input.value.trim().toLowerCase().replace(/['']/g,"'");
+    const ok=item.accept.some(a=>val.includes(a.toLowerCase().replace(/['']/g,"'")));
+    if(ok){input.className='blank-input correct';fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{input.className='blank-input incorrect';fb.className='feedback show ko';fb.innerHTML=`✗ Réponse attendue : <span class="al">${item.ans}</span>`}
+  });
+  showScore('score-'+mod+'-appli',correct,items.length);updateProgress();
+}
+
+function revealTheme(mod){
+  DATA[mod].theme.forEach((item,i)=>{
+    const fb=document.getElementById('fb-'+mod+'-theme-'+i);
+    fb.className='feedback show ok';
+    fb.innerHTML=`<span class="al">Correction :</span> ${item.ans}`;
+  });
+}
+
+function resetFormation(mod){const c=document.getElementById('ex-'+mod+'-formation');c.dataset.rendered='';renderFormation(mod);document.getElementById('score-'+mod+'-formation').className='score-block'}
+function resetAppli(mod){const c=document.getElementById('ex-'+mod+'-appli');c.dataset.rendered='';renderAppli(mod);document.getElementById('score-'+mod+'-appli').className='score-block'}
+function resetTheme(mod){const c=document.getElementById('ex-'+mod+'-theme');c.dataset.rendered='';renderTheme(mod)}
+
+function showScore(id,correct,total){
+  const el=document.getElementById(id);
+  const pct=Math.round(correct/total*100);
+  const msg=pct>=80?'🎉 Excellent ! Continue comme ça.':pct>=60?'👍 Pas mal ! Revois les erreurs.':'💪 Relis le cours et recommence.';
+  el.className='score-block show';
+  el.innerHTML=`<div class="score-number">${correct}/${total}</div><div class="score-label">${pct}% de bonnes réponses</div><div class="score-msg">${msg}</div>`;
+}
+
+function updateProgress(){
+  const ok=document.querySelectorAll('.feedback.ok').length;
+  const total=6+8+8+6+8+8+7;
+  const pct=Math.min(100,Math.round(ok/total*100));
+  document.getElementById('globalProgress').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent=pct+'%';
+}
+
+window.onload=function(){
+  ['intro','temps','pronoms','adverbes'].forEach(m=>renderFormation(m));
+  renderAppli('temps');
+  renderAppli('prat');
+  renderTheme('prat');
+};
+</script>
+</body>
+</html>
